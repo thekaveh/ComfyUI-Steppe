@@ -1,11 +1,12 @@
 """
 Released Steppe models (upscalers and latent translators) and their Hugging Face repositories. Every model repository also has a `config.json`
 catalog (model list, versions, recommended settings); it is fetched when a model is loaded to report newer
-releases.
+releases, only when the environment sets STEPPE_CHECK_UPDATES=1 (no request to Hugging Face otherwise).
 """
 
 import json
 import logging
+import os
 from dataclasses import dataclass
 
 logger = logging.getLogger("steppe")
@@ -137,8 +138,11 @@ def fetch_repository_catalog(repository: str) -> dict | None:
 
 def report_updates(repository: str, file_name: str, local_version: str | None) -> None:
     """
-    Logs a notice when the repository catalog lists a newer version of a loaded model.
+    Logs a notice when the repository catalog lists a newer version of a loaded model. Off unless the environment
+    sets STEPPE_CHECK_UPDATES=1: the check sends a request to Hugging Face on every load.
     """
+    if os.environ.get("STEPPE_CHECK_UPDATES") != "1":
+        return
     catalog = fetch_repository_catalog(repository)
     if catalog is None:
         return

@@ -1,3 +1,8 @@
+> **Fork note (branch `tableau`).** This branch is upstream `0267ec1` with one change: the update check, which
+> sends a request to Hugging Face each time a released model loads, is off unless the environment sets
+> `STEPPE_CHECK_UPDATES=1`. Missing released models are still downloaded on first use. Tableau pins this branch
+> (thekaveh/tableau#780). Test: `python tests/test_update_check.py`.
+
 # ComfyUI-Steppe
 
 [![Steppe: MOSS-Image 960x1280 upscaled 4x to 3840x5120 in latent space, bicubic vs Steppe zooms](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe_flux2/flux2_compare_cat.jpg)](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe_flux2/flux2_compare_cat.png)
